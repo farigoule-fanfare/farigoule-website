@@ -81,8 +81,7 @@ function LandingPage() {
         slidesToShow: 1,
         slidesToScroll: 1,
         autoplay: true,
-        autoplaySpeed: 3000,
-        adaptiveHeight: true
+        autoplaySpeed: 3000
     };
 
     return (
