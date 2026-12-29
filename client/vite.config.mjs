@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 export default defineConfig(({ mode }) => {
-    const envDir = path.resolve(__dirname, "..");
+    const envDir = path.resolve(import.meta.dirname, "..");
     const env = loadEnv(mode, envDir, "");
     const apiTarget =
         env.VITE_API_URL || env.API_BACKEND_URL || "http://server:80";
@@ -16,12 +16,12 @@ export default defineConfig(({ mode }) => {
         plugins: [react()],
         resolve: {
             alias: {
-                "@": path.resolve(__dirname, "src"),
-                "@assets": path.resolve(__dirname, "src/assets"),
-                "@features": path.resolve(__dirname, "src/features"),
-                "@shell": path.resolve(__dirname, "src/shell"),
-                "@services": path.resolve(__dirname, "src/services"),
-                "@shared": path.resolve(__dirname, "src/shared"),
+                "@": path.resolve(import.meta.dirname, "src"),
+                "@assets": path.resolve(import.meta.dirname, "src/assets"),
+                "@features": path.resolve(import.meta.dirname, "src/features"),
+                "@shell": path.resolve(import.meta.dirname, "src/shell"),
+                "@services": path.resolve(import.meta.dirname, "src/services"),
+                "@shared": path.resolve(import.meta.dirname, "src/shared"),
             },
         },
         server: {
@@ -41,6 +41,11 @@ export default defineConfig(({ mode }) => {
                     changeOrigin: true,
                 },
             },
+        },
+        test: {
+            environment: "jsdom",
+            globals: true,
+            setupFiles: "./src/tests/setupTests.jsx",
         },
     };
 });

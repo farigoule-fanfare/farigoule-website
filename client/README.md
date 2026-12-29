@@ -35,7 +35,7 @@ Utile pour tester le build avant le déploiement.
 
 ### Alias de chemins
 
-Les alias suivants sont configurés dans `vite.config.js` :
+Les alias suivants sont configurés dans `vite.config.mjs` :
 
 - `@` → `src/`
 - `@assets` → `src/assets/`
@@ -58,7 +58,7 @@ Le serveur de développement proxy automatiquement les requêtes :
 - `/api/*` → Backend server
 - `/public/*` → Fichiers statiques du backend
 
-Configuration dans `vite.config.js`.
+Configuration dans `vite.config.mjs`.
 
 ### Variables d'environnement
 
