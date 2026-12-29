@@ -1,4 +1,4 @@
-FROM node:alpine AS builder
+FROM node:24-alpine AS builder
 
 RUN apk update && \
     apk add --no-cache \
@@ -12,7 +12,7 @@ WORKDIR /usr/app/
 COPY package*.json ./
 RUN npm install --omit=dev --loglevel=warn
 
-FROM node:alpine AS production
+FROM node:24-alpine AS production
 
 RUN apk update && \
     apk add --no-cache python3
